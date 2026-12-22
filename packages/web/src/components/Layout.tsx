@@ -37,6 +37,7 @@ import HelpMenu from './common/HelpMenu';
 import QuickActionsPalette from './common/QuickActionsPalette';
 import Tooltip from './common/Tooltip';
 import WorkspaceModeSwitcher from './common/WorkspaceModeSwitcher';
+import { PolliConnect } from './common/PolliConnect';
 
 interface LayoutProps {
   children: ReactNode;
@@ -531,6 +532,7 @@ export default function Layout({ children }: LayoutProps) {
                 >
                   Geppetto AI
                 </span>
+                <PolliConnect />
                 <HelpMenu
                   entry={pageHelp}
                   onOpenPageHelp={() => setHelpOpen(true)}
