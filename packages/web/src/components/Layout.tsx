@@ -390,7 +390,7 @@ export default function Layout({ children }: LayoutProps) {
                       className="text-base font-semibold tracking-tight text-foreground"
                       style={{ fontFamily: '"Space Grotesk", sans-serif' }}
                     >
-                      Eidolon
+                      Geppetto
                     </span>
                     <span
                       className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
@@ -529,7 +529,7 @@ export default function Layout({ children }: LayoutProps) {
                   className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground sm:text-base"
                   style={{ fontFamily: '"Space Grotesk", sans-serif' }}
                 >
-                  Eidolon Simulacra
+                  Geppetto AI
                 </span>
                 <HelpMenu
                   entry={pageHelp}

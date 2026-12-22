@@ -42,7 +42,7 @@ export default function About() {
   const quickFacts = buildAboutQuickFacts({ scope, version: __APP_VERSION__ });
 
   return (
-    <DocumentPage eyebrow="About" title="About Eidolon Simulacra" summary={buildAboutSummary(scope)}>
+    <DocumentPage eyebrow="About" title="About Geppetto AI" summary={buildAboutSummary(scope)}>
       <section className="grid gap-4 md:grid-cols-[1.15fr_0.85fr]">
         <div className="rounded-3xl border border-border/60 bg-card/70 p-6 backdrop-blur-sm">
           <div className="flex items-center gap-3">

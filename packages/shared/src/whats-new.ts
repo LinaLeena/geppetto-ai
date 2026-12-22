@@ -183,7 +183,7 @@ export const releaseNotes: ReleaseNoteEntry[] = [
     badge: 'Previous release',
     headline: 'Analysis round 2: scorecards, costs, and export',
     summary:
-      'This release builds on the usage records introduced in 4.1: the Insights page now ranks every model in a provider scorecard, estimates cost in your own currency from per-model pricing you enter (Eidolon ships no price tables), and exports the raw usage history as CSV or JSON so it can leave the device it was recorded on.',
+      'This release builds on the usage records introduced in 4.1: the Insights page now ranks every model in a provider scorecard, estimates cost in your own currency from per-model pricing you enter (Geppetto ships no price tables), and exports the raw usage history as CSV or JSON so it can leave the device it was recorded on.',
     highlights: [
       'Provider scorecard ranks every model by calls, failure rate, tokens, and average duration',
       'Enter your own per-1K-token rates per model and see estimated costs in your currency',

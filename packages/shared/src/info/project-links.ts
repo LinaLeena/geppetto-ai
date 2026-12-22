@@ -65,7 +65,7 @@ export const communityResources: ProjectResource[] = [
     title: 'Direct Contact',
     description:
       'Use email for direct outreach, partnership questions, or cases that do not belong in public issue tracking.',
-    href: buildProjectMailto('Eidolon Simulacra Community'),
+    href: buildProjectMailto('Geppetto AI Community'),
     external: true,
   },
 ];
@@ -77,7 +77,7 @@ export const communityGuidance: string[] = [
 ];
 
 export const supportGuidance: string[] = [
-  'If Eidolon Simulacra is useful to you, Ko-fi is the cleanest way to back ongoing blueprint work, browser tooling, and release upkeep.',
+  'If Geppetto AI is useful to you, Ko-fi is the cleanest way to back ongoing blueprint work, browser tooling, and release upkeep.',
   'Support helps fund template updates, validation improvements, UI polish, and the less glamorous maintenance work that keeps the compiler stack stable.',
   // The browser page adds a third paragraph pointing at the sidebar Support
   // link while keeping the embedded Ko-fi panel on the About page. That is

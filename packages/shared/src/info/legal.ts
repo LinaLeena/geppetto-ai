@@ -39,11 +39,11 @@ const DELETION_LOCATION: Record<InfoRuntimeScope, string> = {
 
 const ABOUT_SUMMARY: Record<InfoRuntimeScope, string> = {
   browser:
-    'Eidolon Simulacra is a browser-first blueprint compiler for character packages. It builds structured assets from a seed, preserves template-specific formats, and keeps draft state local by default.',
+    'Geppetto AI is a browser-first blueprint compiler for character packages. It builds structured assets from a seed, preserves template-specific formats, and keeps draft state local by default.',
   desktop:
-    'Eidolon Simulacra is a desktop-first workspace over the same blueprint compiler stack. It builds structured assets from a seed, preserves template-specific formats, and keeps draft state local by default.',
+    'Geppetto AI is a desktop-first workspace over the same blueprint compiler stack. It builds structured assets from a seed, preserves template-specific formats, and keeps draft state local by default.',
   mobile:
-    'Eidolon Simulacra is a browser-first blueprint compiler with a companion mobile workspace for generating, reviewing, and exporting character packages.',
+    'Geppetto AI is a browser-first blueprint compiler with a companion mobile workspace for generating, reviewing, and exporting character packages.',
 };
 
 const PRIVACY_SUMMARY: Record<InfoRuntimeScope, string> = {
@@ -64,11 +64,11 @@ export function buildPrivacySummary(scope: InfoRuntimeScope): string {
 /** Terms of Use, verbatim from the browser app's page so both surfaces match. */
 export const termsMarkdown = `## Acceptance
 
-By accessing or using Eidolon Simulacra, you agree to use the application, generated outputs, and repository materials in accordance with these terms and applicable law.
+By accessing or using Geppetto AI, you agree to use the application, generated outputs, and repository materials in accordance with these terms and applicable law.
 
 ## Intended Use
 
-Eidolon Simulacra is provided as a browser-first tooling surface for structured prompt compilation, review, validation, and export.
+Geppetto AI is provided as a browser-first tooling surface for structured prompt compilation, review, validation, and export.
 
 You may use the app to create, edit, and export character-related assets. You are responsible for how those assets are used, shared, or published.
 
@@ -96,7 +96,7 @@ Access to hosted surfaces, if any, may be suspended or terminated for abuse, mis
 
 ## Warranty Disclaimer
 
-To the maximum extent permitted by law, Eidolon Simulacra is provided without warranties of any kind, express or implied.
+To the maximum extent permitted by law, Geppetto AI is provided without warranties of any kind, express or implied.
 
 ## Limitation of Liability
 
@@ -118,7 +118,7 @@ For security matters, use the contact details listed on the Security page.`;
 export function buildPrivacyMarkdown(scope: InfoRuntimeScope): string {
   return `## Overview
 
-Eidolon Simulacra is designed as a browser-first application, and the desktop build reuses that same client workflow. By default, drafts, templates, blueprint overrides, theme presets, and most configuration state are stored locally on your device ${STORAGE_LOCATION[scope]}.
+Geppetto AI is designed as a browser-first application, and the desktop build reuses that same client workflow. By default, drafts, templates, blueprint overrides, theme presets, and most configuration state are stored locally on your device ${STORAGE_LOCATION[scope]}.
 
 ## What Is Stored Locally
 

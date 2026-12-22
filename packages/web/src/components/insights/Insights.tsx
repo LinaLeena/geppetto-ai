@@ -111,7 +111,7 @@ function PricingEditor({ pricingTable }: { pricingTable: ModelPricing[] }) {
       </summary>
       <div className="mt-4 space-y-4">
         <p className="text-xs text-muted-foreground">
-          Cost figures are estimates from your own per-1M-token rates. Eidolon ships no price tables — enter what your
+          Cost figures are estimates from your own per-1M-token rates. Geppetto ships no price tables — enter what your
           provider actually charges you.
         </p>
 

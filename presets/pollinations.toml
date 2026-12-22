@@ -1,0 +1,20 @@
+# Pollinations Preset Configuration
+# Uses the built-in custom provider - no code changes required.
+#
+# Runtime setup (Settings -> Providers):
+#   Provider:  custom
+#   Base URL:  https://gen.pollinations.ai/v1
+#   API key:   sk_... (from enter.pollinations.ai)
+
+[model]
+# Model IDs use publisher/model format - see https://gen.pollinations.ai/docs
+model = "openai/gpt-6.2-astra"
+
+temperature = 0.9
+max_tokens = 4096
+
+engine_mode = "auto"
+
+[api_keys]
+# Store secrets outside version control; this file is a reference asset.
+# pollinations = "sk_..."

@@ -38,7 +38,7 @@ export interface InfoPageMeta {
 }
 
 export const infoPages: InfoPageMeta[] = [
-  { id: 'about', webPath: '/about', eyebrow: 'About', title: 'About Eidolon Simulacra', kind: 'composed' },
+  { id: 'about', webPath: '/about', eyebrow: 'About', title: 'About Geppetto AI', kind: 'composed' },
   { id: 'download', webPath: '/download', eyebrow: 'Download', title: 'Download', kind: 'composed' },
   { id: 'community', webPath: '/community', eyebrow: 'Community', title: 'Community', kind: 'composed' },
   { id: 'license', webPath: '/license', eyebrow: 'License', title: 'License', kind: 'markdown' },
