@@ -19,12 +19,18 @@ export function PolliConnect() {
   useEffect(() => {
     const el = containerRef.current?.querySelector('polli-connect') as any;
     if (!el) return;
+    // Self-heal: an earlier build wrote engine_mode 'auto', which makes the
+    // provider resolve from the model name (openai/...) instead of custom.
+    const cfg = configManager.getConfig();
+    if (cfg.base_url === POLLI_BASE_URL && configManager.getApiKey('custom') && cfg.engine_mode !== 'explicit') {
+      configManager.updateConfig({ engine: 'custom', engine_mode: 'explicit' });
+    }
     const onChange = () => {
       const key: string | null = el.apiKey ?? null;
       if (key) {
         configManager.updateConfig({
           engine: 'custom',
-          engine_mode: 'auto',
+          engine_mode: 'explicit',
           base_url: POLLI_BASE_URL,
           model: POLLI_DEFAULT_MODEL,
         });
