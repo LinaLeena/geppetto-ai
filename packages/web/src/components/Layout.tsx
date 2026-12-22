@@ -396,7 +396,7 @@ export default function Layout({ children }: LayoutProps) {
                       className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
                       style={{ fontFamily: '"IBM Plex Mono", monospace' }}
                     >
-                      Simulacra v{__APP_VERSION__}
+                      AI - v{__APP_VERSION__}
                     </span>
                   </div>
                 </Link>

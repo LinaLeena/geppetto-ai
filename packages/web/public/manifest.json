@@ -1,11 +1,11 @@
 {
-  "name": "Eidolon Simulacra",
-  "short_name": "Eidolon",
-  "description": "Forge rich, consistent character simulacra with AI-guided generation",
+  "name": "Geppetto AI",
+  "short_name": "Geppetto",
+  "description": "Where your characters come to life - no strings attached!",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0f0f",
-  "theme_color": "#7c3aed",
+  "background_color": "#1c1410",
+  "theme_color": "#d9822b",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -57,22 +57,35 @@
       "purpose": "maskable any"
     }
   ],
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "screenshots": [],
   "shortcuts": [
     {
-      "name": "Generate Simulacrum",
+      "name": "Generate Character",
       "short_name": "Generate",
-      "description": "Create a new simulacrum",
+      "description": "Create a new character",
       "url": "/generate",
-      "icons": [{ "src": "/icons/generate-icon.png", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/icons/generate-icon.png",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Browse Drafts",
       "short_name": "Drafts",
-      "description": "View saved simulacra",
+      "description": "View saved characters",
       "url": "/drafts",
-      "icons": [{ "src": "/icons/drafts-icon.png", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/icons/drafts-icon.png",
+          "sizes": "96x96"
+        }
+      ]
     }
   ]
 }
