@@ -269,7 +269,7 @@ export const routeCatalog: RouteCatalogEntry[] = [
     group: 'worlds',
     icon: Globe,
     keywords: ['setting', 'canon', 'factions', 'places', 'lore'],
-    inNav: true,
+    inNav: false,
   },
   {
     path: '/timelines',
@@ -279,7 +279,7 @@ export const routeCatalog: RouteCatalogEntry[] = [
     group: 'worlds',
     icon: GitBranch,
     keywords: ['chronology', 'events', 'history', 'order'],
-    inNav: true,
+    inNav: false,
   },
   {
     path: '/events',
@@ -289,7 +289,7 @@ export const routeCatalog: RouteCatalogEntry[] = [
     group: 'worlds',
     icon: Calendar,
     keywords: ['happening', 'canon', 'date', 'occurrence'],
-    inNav: true,
+    inNav: false,
   },
   {
     path: '/seed-generator',
