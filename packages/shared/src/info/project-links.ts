@@ -9,7 +9,7 @@
 
 export const PROJECT_REPOSITORY_URL = 'https://github.com/MaeveOfFae/eidolonsimulacra.github.io';
 export const PROJECT_ISSUES_URL = `${PROJECT_REPOSITORY_URL}/issues`;
-export const PROJECT_SUPPORT_URL = 'https://ko-fi.com/maeveoffae';
+export const PROJECT_SUPPORT_URL = 'https://ko-fi.com/linalinaleena';
 export const PROJECT_CONTACT_EMAIL = 'contact@eidolonsimulacra.com';
 
 export function buildProjectMailto(subject: string): string {
