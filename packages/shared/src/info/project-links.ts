@@ -7,7 +7,7 @@
  * buttons that open the system browser).
  */
 
-export const PROJECT_REPOSITORY_URL = 'https://github.com/MaeveOfFae/eidolonsimulacra.github.io';
+export const PROJECT_REPOSITORY_URL = 'https://github.com/LinaLeena/geppetto-ai';
 export const PROJECT_ISSUES_URL = `${PROJECT_REPOSITORY_URL}/issues`;
 export const PROJECT_SUPPORT_URL = 'https://ko-fi.com/linalinaleena';
 export const PROJECT_CONTACT_EMAIL = 'contact@eidolonsimulacra.com';

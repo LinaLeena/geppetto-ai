@@ -8,6 +8,7 @@
 export const licenseDocumentText = `Eidolon Simulacra Personal Use License v1.0
 
 Copyright (c) 2026 MaeveOfFae
+Copyright (c) 2026 LinaLeena (Geppetto AI)
 
 Permission is granted to use, download, and modify this software and associated
 documentation files for personal, non-commercial use only, subject to the
