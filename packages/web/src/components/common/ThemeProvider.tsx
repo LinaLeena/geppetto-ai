@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     initialData: () => api.getThemesSnapshot(),
   });
 
-  const activeThemeName = preview?.themeName ?? config?.theme_name ?? 'dark';
+  const activeThemeName = preview?.themeName ?? config?.theme_name ?? 'geppetto';
   const activeOverrides = preview?.overrides ?? config?.theme;
 
   useEffect(() => {

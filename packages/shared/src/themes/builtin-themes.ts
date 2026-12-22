@@ -2,13 +2,47 @@ import type { ThemePreset } from '../types';
 
 export function builtinTheme(theme: Omit<ThemePreset, 'author' | 'is_builtin'> & { author?: string }): ThemePreset {
   return {
-    author: 'Eidolon Simulacra',
+    author: 'Geppetto AI',
     is_builtin: true,
     ...theme,
   };
 }
 
 export const builtinThemes: ThemePreset[] = [
+  builtinTheme({
+    name: 'geppetto',
+    display_name: 'Geppetto',
+    description: 'Geppetto AI brand theme - warm workshop wood, lantern amber, storybook cream.',
+    tags: ['builtin', 'dark', 'brand'],
+    based_on: 'dark',
+    colors: {
+      background: '#1c1410',
+      text: '#f3e9d2',
+      accent: '#d9822b',
+      button: '#b45f1d',
+      button_text: '#fff8ec',
+      border: '#4a382a',
+      highlight: '#f2b45c',
+      window: '#140e0a',
+      tok_brackets: '#e06c60',
+      tok_asterisk: '#61afef',
+      tok_parentheses: '#e5a54b',
+      tok_double_brackets: '#7ec699',
+      tok_curly_braces: '#c678dd',
+      tok_pipes: '#56b6c2',
+      tok_at_sign: '#d19a66',
+      muted_text: '#a08c70',
+      surface: '#2a2018',
+      success_bg: '#33502e',
+      danger_bg: '#57302a',
+      accent_bg: '#3d2c1a',
+      accent_title: '#f2b45c',
+      success_text: '#8bc34a',
+      error_text: '#ff6b5e',
+      warning_text: '#ffb74d',
+    },
+  }),
+
   builtinTheme({
     name: 'dark',
     display_name: 'Dark',
