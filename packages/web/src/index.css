@@ -104,12 +104,15 @@
     background-image:
       radial-gradient(circle at top, color-mix(in srgb, var(--app-highlight) 14%, transparent), transparent 36%),
       linear-gradient(color-mix(in srgb, var(--app-bg) 86%, transparent), color-mix(in srgb, var(--app-bg) 86%, transparent)),
-      url('/assets/workbench-backdrop.jpg');
+      url('/assets/workbench-backdrop.jpg'),
       linear-gradient(
         180deg,
         color-mix(in srgb, var(--app-bg) 100%, transparent),
         color-mix(in srgb, var(--app-surface) 100%, transparent)
       );
+    background-size: auto, auto, cover, auto;
+    background-position: center;
+    background-attachment: fixed;
     background-attachment: fixed;
   }
 }
