@@ -389,13 +389,13 @@ export default function Layout({ children }: LayoutProps) {
                   <div className="flex flex-col">
                     <span
                       className="text-base font-semibold tracking-tight text-foreground"
-                      style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+                      style={{ fontFamily: '"Fraunces", Georgia, serif' }}
                     >
                       Geppetto
                     </span>
                     <span
                       className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
-                      style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+                      style={{ fontFamily: '"Plus Jakarta Sans", monospace' }}
                     >
                       AI - v{__APP_VERSION__}
                     </span>
@@ -528,7 +528,7 @@ export default function Layout({ children }: LayoutProps) {
                 </button>
                 <span
                   className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground sm:text-base"
-                  style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+                  style={{ fontFamily: '"Fraunces", Georgia, serif' }}
                 >
                   Geppetto AI
                 </span>
@@ -548,7 +548,7 @@ export default function Layout({ children }: LayoutProps) {
                     <div className="flex flex-wrap items-center gap-2.5">
                       <p
                         className="text-[11px] font-semibold uppercase tracking-[0.24em] text-primary"
-                        style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+                        style={{ fontFamily: '"Plus Jakarta Sans", monospace' }}
                       >
                         {desktopRuntime ? 'Desktop workspace' : 'Browser workspace'}
                       </p>
@@ -569,7 +569,7 @@ export default function Layout({ children }: LayoutProps) {
                     </div>
                     <h1
                       className="mt-3 text-3xl font-semibold tracking-tight text-foreground"
-                      style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+                      style={{ fontFamily: '"Fraunces", Georgia, serif' }}
                     >
                       {workspaceTitle}
                     </h1>

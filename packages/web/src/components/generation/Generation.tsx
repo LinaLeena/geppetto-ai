@@ -926,7 +926,7 @@ export default function Generation() {
                   className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-primary-foreground transition-all duration-200 shadow-lg shadow-primary/20 hover:from-primary/90 hover:to-accent/90 disabled:cursor-not-allowed disabled:opacity-50 sm:py-3.5"
                 >
                   <Sparkles className="h-5 w-5" />
-                  {isGenerating ? 'Generating...' : 'Generate Character'}
+                  {isGenerating ? 'Wishing upon a star...' : 'Bring to Life'}
                 </button>
               </CollapsibleSection>
             </section>

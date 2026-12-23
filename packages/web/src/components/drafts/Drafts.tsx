@@ -645,7 +645,7 @@ export default function Drafts() {
           <p className="text-muted-foreground">Generate your first character to get started</p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <Link to="/generate" data-tour-anchor="drafts-open-review" className="app-button app-button-primary">
-              Generate Character
+              Bring to Life
             </Link>
             {templates.length > 0 && (
               <button type="button" onClick={openCreateDraftModal} className="app-button app-button-secondary">
