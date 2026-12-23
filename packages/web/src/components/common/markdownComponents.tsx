@@ -70,7 +70,7 @@ export const markdownComponents: Components = {
   h1: ({ children }: { children?: ReactNode }) => (
     <h1
       className="text-3xl font-semibold tracking-tight text-foreground"
-      style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+      style={{ fontFamily: '"Fraunces", Georgia, serif' }}
     >
       {children}
     </h1>
@@ -78,7 +78,7 @@ export const markdownComponents: Components = {
   h2: ({ children }: { children?: ReactNode }) => (
     <h2
       className="mt-8 text-2xl font-semibold tracking-tight text-foreground"
-      style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+      style={{ fontFamily: '"Fraunces", Georgia, serif' }}
     >
       {children}
     </h2>
@@ -86,7 +86,7 @@ export const markdownComponents: Components = {
   h3: ({ children }: { children?: ReactNode }) => (
     <h3
       className="mt-6 text-lg font-semibold tracking-tight text-foreground"
-      style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+      style={{ fontFamily: '"Fraunces", Georgia, serif' }}
     >
       {children}
     </h3>

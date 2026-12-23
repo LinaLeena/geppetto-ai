@@ -40,7 +40,7 @@ export default function InFlightPanel() {
   return (
     <div className="rounded-[1.75rem] border border-border/60 p-6 sm:p-7">
       <div className="mb-5">
-        <h2 className="text-2xl font-semibold text-foreground" style={{ fontFamily: '"Space Grotesk", sans-serif' }}>
+        <h2 className="text-2xl font-semibold text-foreground" style={{ fontFamily: '"Fraunces", Georgia, serif' }}>
           In flight
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">

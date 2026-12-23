@@ -105,13 +105,13 @@ function MetricTile({ label, value, tone = 'default' }: MetricTileProps) {
     >
       <p
         className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-semibold"
-        style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+        style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
       >
         {label}
       </p>
       <div
         className="mt-2 text-2xl font-semibold text-foreground"
-        style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+        style={{ fontFamily: '"Fraunces", Georgia, serif' }}
       >
         {value}
       </div>
@@ -141,20 +141,20 @@ function WorkflowStepRow({ to, eyebrow, title, description, detail, icon: Icon }
         <div className="min-w-0">
           <p
             className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground font-semibold"
-            style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+            style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
           >
             {eyebrow}
           </p>
           <h3
             className="mt-2 text-base font-semibold text-foreground"
-            style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+            style={{ fontFamily: '"Fraunces", Georgia, serif' }}
           >
             {title}
           </h3>
           <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{description}</p>
           <p
             className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
-            style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+            style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
           >
             {detail}
           </p>
@@ -230,7 +230,7 @@ function RecentDraftCard({ to, name, meta }: RecentDraftCardProps) {
         <div className="truncate text-sm font-semibold text-foreground">{name}</div>
         <div
           className="mt-0.5 truncate text-xs text-muted-foreground"
-          style={{ fontFamily: '"IBM Plex Mono", monospace' }}
+          style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
         >
           {meta}
         </div>
@@ -291,12 +291,12 @@ export default function Home() {
                 <p className="home-kicker">Workspace</p>
                 <h1
                   className="max-w-4xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
-                  style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+                  style={{ fontFamily: '"Fraunces", Georgia, serif' }}
                 >
-                  Return to the next useful task.
+                  Welcome to the workshop.
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-                  Keep setup, generation, and review in view without surfacing every tool at once.
+                  Where your characters come to life - no strings attached. Start with a seed, and carve away.
                 </p>
               </div>
 
@@ -352,7 +352,7 @@ export default function Home() {
               <div className="mb-6">
                 <h2
                   className="text-2xl font-semibold text-foreground"
-                  style={{ fontFamily: '"Space Grotesk", sans-serif' }}
+                  style={{ fontFamily: '"Fraunces", Georgia, serif' }}
                 >
                   {recentDrafts.length > 0 ? 'Continue working' : 'Start here'}
                 </h2>
