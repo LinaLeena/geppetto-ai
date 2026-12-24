@@ -539,6 +539,8 @@ body.modal-open [data-global-assistant-root='true'] {
   }
 
   .home-emblem-card {
+    width: min(100%, 18rem);
+    justify-self: center;
     overflow: hidden;
     border-radius: 1.35rem;
     border: 1px solid color-mix(in srgb, var(--app-border) 82%, transparent);
