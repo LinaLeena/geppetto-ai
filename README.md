@@ -4,6 +4,8 @@
 
 **[Open the workshop -> geppetto.pollinations.app](https://geppetto.pollinations.app)**
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 An AI character studio for roleplay and companion apps: describe or seed a character and get a complete package - personality, backstory, speech style, intro scene - exported as SillyTavern V2 cards, TavernAI, RisuAI or Chub formats. Browser-first, local drafts, Pollinations Pay (users pay per generation from their own balance).
 
 ---
