@@ -1,3 +1,17 @@
+# Geppetto AI
+
+**Where your characters come to life - no strings attached.**
+
+**[Open the workshop -> geppetto.pollinations.app](https://geppetto.pollinations.app)**
+
+An AI character studio for roleplay and companion apps: describe or seed a character and get a complete package - personality, backstory, speech style, intro scene - exported as SillyTavern V2 cards, TavernAI, RisuAI or Chub formats. Browser-first, local drafts, Pollinations Pay (users pay per generation from their own balance).
+
+---
+
+*Forked from [Eidolon Simulacra](https://github.com/MaeveOfFae/eidolonsimulacra.github.io) by MaeveOfFae (MIT). The original blueprint compiler, engine and multi-platform shell are theirs; Geppetto AI is our brand, theme and product direction built on that foundation. The original README follows below.*
+
+---
+
 # Eidolon Simulacra
 
 Eidolon Simulacra is a pnpm monorepo for template-aware character generation. The current product surfaces are a React web app, a Tauri desktop build of that app, and an Expo-based mobile app. Generation, parsing, export, and template utilities are shared through one TypeScript package.
