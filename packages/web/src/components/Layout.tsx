@@ -473,22 +473,7 @@ export default function Layout({ children }: LayoutProps) {
                   );
                 })}
 
-                {/* Support link (external, always visible in the sidebar) */}
-                <div className="mt-2 border-t border-border/60 pt-2">
-                  <a
-                    href={PROJECT_SUPPORT_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setSidebarOpen(false)}
-                    className="group flex items-center gap-2.5 rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:border-border/70 hover:bg-background/50 hover:text-foreground"
-                  >
-                    <Heart
-                      className="h-5 w-5 text-[#ff38b8] transition-transform duration-200 group-hover:scale-105"
-                      aria-hidden="true"
-                    />
-                    <span>Support me</span>
-                  </a>
-                </div>
+                {/* Support and Pollinations live in the header as round actions. */}
               </nav>
 
               <div className="border-t border-border/50 px-4 py-3">
@@ -539,13 +524,24 @@ export default function Layout({ children }: LayoutProps) {
                 >
                   Geppetto AI
                 </span>
-                <PolliConnect />
+                <div className="ml-auto flex shrink-0 items-center gap-2">
+                  <PolliConnect />
+                  <a
+                    href={PROJECT_SUPPORT_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="header-icon-button"
+                    aria-label="Support Geppetto AI on Ko-fi"
+                    title="Support on Ko-fi"
+                  >
+                    <Heart className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
                 <HelpMenu
                   entry={pageHelp}
                   onOpenPageHelp={() => setHelpOpen(true)}
                   isOpen={helpMenuOpen}
                   onOpenChange={setHelpMenuOpen}
-                  className="ml-auto"
                 />
               </header>
 
@@ -586,6 +582,17 @@ export default function Layout({ children }: LayoutProps) {
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 pt-1">
+                    <PolliConnect />
+                    <a
+                      href={PROJECT_SUPPORT_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="header-icon-button"
+                      aria-label="Support Geppetto AI on Ko-fi"
+                      title="Support on Ko-fi"
+                    >
+                      <Heart className="h-4 w-4" aria-hidden="true" />
+                    </a>
                     <HelpMenu
                       entry={pageHelp}
                       onOpenPageHelp={() => setHelpOpen(true)}

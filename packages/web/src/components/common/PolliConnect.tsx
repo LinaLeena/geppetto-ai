@@ -45,7 +45,7 @@ export function PolliConnect() {
 
   return createElement(
     'span',
-    { ref: containerRef, style: { display: 'inline-flex' } },
+    { ref: containerRef, className: 'header-polli-connect', style: { display: 'inline-flex' } },
     createElement('polli-connect', {
       'app-key': APP_KEY,
       budget: '10',
