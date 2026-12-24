@@ -103,7 +103,7 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-image:
       radial-gradient(circle at top, color-mix(in srgb, var(--app-highlight) 14%, transparent), transparent 36%),
-      linear-gradient(color-mix(in srgb, var(--app-bg) 46%, transparent), color-mix(in srgb, var(--app-bg) 46%, transparent)),
+      linear-gradient(color-mix(in srgb, var(--app-bg) 34%, transparent), color-mix(in srgb, var(--app-bg) 34%, transparent)),
       url('/assets/workbench-backdrop.jpg'),
       linear-gradient(
         180deg,
@@ -228,19 +228,34 @@ body.modal-open [data-global-assistant-root='true'] {
   }
 
   .header-polli-connect polli-connect a {
+    position: relative;
     display: inline-flex !important;
     width: 2.25rem !important;
     height: 2.25rem !important;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--app-border) 78%, transparent);
+    background: hsl(var(--primary)) !important;
+    color: hsl(var(--primary-foreground)) !important;
     box-shadow: 0 10px 22px -18px rgba(88, 48, 18, 0.45);
+  }
+
+  .header-polli-connect polli-connect a::before {
+    content: '';
+    position: absolute;
+    width: 1.05rem;
+    height: 1.05rem;
+    background: currentColor;
+    -webkit-mask: url('/assets/pollinations-mark.svg') center / contain no-repeat;
+    mask: url('/assets/pollinations-mark.svg') center / contain no-repeat;
   }
 
   .header-polli-connect polli-connect a img,
   .header-polli-connect polli-connect a span {
     width: 2.25rem !important;
     height: 2.25rem !important;
+    opacity: 0 !important;
   }
 
   .header-polli-connect polli-connect button:not([aria-label='App user menu']) {
@@ -598,8 +613,8 @@ body.modal-open [data-global-assistant-root='true'] {
     position: relative;
     background: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--app-surface) 68%, transparent),
-      color-mix(in srgb, var(--app-bg) 58%, transparent)
+      color-mix(in srgb, var(--app-surface) 42%, transparent),
+      color-mix(in srgb, var(--app-bg) 32%, transparent)
     );
     box-shadow: 0 18px 60px -32px rgba(15, 23, 42, 0.45);
     -webkit-backdrop-filter: blur(1px);
@@ -614,9 +629,9 @@ body.modal-open [data-global-assistant-root='true'] {
     pointer-events: none;
     background: linear-gradient(
       105deg,
-      color-mix(in srgb, var(--app-surface) 68%, transparent) 0%,
-      color-mix(in srgb, var(--app-surface) 42%, transparent) 48%,
-      color-mix(in srgb, var(--app-bg) 20%, transparent) 100%
+      color-mix(in srgb, var(--app-surface) 42%, transparent) 0%,
+      color-mix(in srgb, var(--app-surface) 24%, transparent) 48%,
+      color-mix(in srgb, var(--app-bg) 10%, transparent) 100%
     );
     opacity: 0.9;
   }
