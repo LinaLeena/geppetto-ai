@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sparkles, BookOpen, XCircle, Loader2, Edit3, FileText, Upload, Users, Plus, X } from 'lucide-react';
@@ -311,6 +311,18 @@ export default function Generation() {
     setResumeNotice(null);
     setIsGenerating(true);
   };
+
+  const autoStartRequested = (location.state as { autostart?: boolean } | null)?.autostart === true;
+  const autoStartAttemptedRef = useRef(false);
+
+  useEffect(() => {
+    if (!autoStartRequested || autoStartAttemptedRef.current || isGenerating || !seed.trim() || templates.length === 0) {
+      return;
+    }
+
+    autoStartAttemptedRef.current = true;
+    handleGenerate();
+  }, [autoStartRequested, isGenerating, seed, templates.length]);
 
   const handleAddConnectedDraft = () => {
     if (!pendingConnectedDraftId) {

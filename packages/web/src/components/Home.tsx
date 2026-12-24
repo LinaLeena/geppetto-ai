@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
@@ -6,17 +7,14 @@ import {
   Layers,
   PlayCircle,
   RotateCcw,
-  Server,
-  Settings,
   ShieldCheck,
   Sparkles,
-  Zap,
 } from 'lucide-react';
 import type { DraftMetadata } from '@char-gen/shared';
 import { api } from '@/lib/api';
+import { configManager } from '@/lib/config/manager';
 import { GETTING_STARTED_GUIDE_ID, getGuidedTour, gettingStartedSteps, guidedTours } from '@/lib/help';
 import { findRouteEntry, type RouteIcon } from '@/lib/navigation/route-catalog';
-import { isDesktopRuntime } from '@/lib/runtime';
 import CollapsibleSection from './common/CollapsibleSection';
 import GettingStartedGuide from './common/GettingStartedGuide';
 import { useGuidedTour } from './common/GuidedTourContext';
@@ -26,6 +24,14 @@ import InFlightPanel from './home/InFlightPanel';
 import SavedSearchesPanel from './home/SavedSearchesPanel';
 
 const RECENT_DRAFT_LIMIT = 6;
+
+const POLLI_BASE_URL = 'https://gen.pollinations.ai/v1';
+const QUICK_MODELS = [
+  { id: 'openai/gpt-6.2-astra', label: 'Astra - balanced' },
+  { id: 'openai/gpt-6.2-sol', label: 'Sol - warm roleplay' },
+  { id: 'openai/gpt-6-luna', label: 'Luna - dreamy prose' },
+  { id: 'openai/gpt-5.4-nano', label: 'Nano - quick and light' },
+] as const;
 
 const WORKFLOW_LANES = [
   {
@@ -243,9 +249,11 @@ function RecentDraftCard({ to, name, meta }: RecentDraftCardProps) {
 }
 
 export default function Home() {
+  const navigate = useNavigate();
+  const [quickPrompt, setQuickPrompt] = useState('');
+  const [quickModel, setQuickModel] = useState<string>(QUICK_MODELS[0].id);
   const { activeStepIndex, activeTourId, goToCurrentStep, helpState, isTourCompleted, restartTour, startTour } =
     useGuidedTour();
-  const desktopRuntime = isDesktopRuntime();
   const { data: statsData } = useQuery({
     queryKey: ['drafts', 'stats', RECENT_DRAFT_LIMIT],
     queryFn: () => api.getDrafts({ limit: RECENT_DRAFT_LIMIT }),
@@ -275,6 +283,26 @@ export default function Home() {
     helpState.first_run_completed || helpState.completed_guides.includes(GETTING_STARTED_GUIDE_ID);
   const starterTemplateName = templatesData?.[0]?.name;
 
+  const handleQuickStart = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const seed = quickPrompt.trim();
+    if (!seed) return;
+
+    configManager.updateConfig({
+      engine: 'custom',
+      engine_mode: 'explicit',
+      base_url: POLLI_BASE_URL,
+      model: quickModel,
+    });
+
+    navigate('/generate', {
+      state: {
+        seed,
+        autostart: Boolean(configManager.getApiKey('custom')),
+      },
+    });
+  };
+
   return (
     <div className="space-y-8 pb-10">
       <section className="home-panel home-grid-bg overflow-hidden rounded-[2rem] border border-border/60 px-6 py-8 sm:px-8 sm:py-10">
@@ -300,38 +328,41 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  to="/generate"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                >
-                  <Zap className="h-4 w-4" />
-                  Start a draft
-                </Link>
-                <Link
-                  to="/drafts"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-border/60 bg-background/55 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/35 hover:text-primary"
-                >
-                  <FolderOpen className="h-4 w-4" />
-                  Open library
-                </Link>
-                <Link
-                  to="/settings"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-border/60 bg-background/55 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/35 hover:text-primary"
-                >
-                  <Settings className="h-4 w-4" />
-                  Configure runtime
-                </Link>
-                {desktopRuntime && (
-                  <Link
-                    to="/settings?section=sync"
-                    className="inline-flex items-center gap-2 rounded-2xl border border-border/60 bg-background/55 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/35 hover:text-primary"
-                  >
-                    <Server className="h-4 w-4" />
-                    Open Device Link
-                  </Link>
-                )}
-              </div>
+              <form className="quick-start-card" onSubmit={handleQuickStart}>
+                <label className="quick-start-label" htmlFor="quick-character-prompt">
+                  Describe your character
+                </label>
+                <textarea
+                  id="quick-character-prompt"
+                  value={quickPrompt}
+                  onChange={(event) => setQuickPrompt(event.target.value)}
+                  placeholder="A gentle clockwork fox who guards forgotten wishes..."
+                  rows={4}
+                />
+                <div className="quick-start-controls">
+                  <label className="quick-start-model">
+                    <span>Model</span>
+                    <select value={quickModel} onChange={(event) => setQuickModel(event.target.value)}>
+                      {QUICK_MODELS.map((model) => (
+                        <option key={model.id} value={model.id}>
+                          {model.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button type="submit" disabled={!quickPrompt.trim()}>
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    Bring to Life
+                  </button>
+                </div>
+                <div className="quick-start-links">
+                  <Link to="/generate">Advanced workshop</Link>
+                  <span aria-hidden="true">/</span>
+                  <Link to="/drafts">Open library</Link>
+                  <span aria-hidden="true">/</span>
+                  <Link to="/settings">Runtime</Link>
+                </div>
+              </form>
             </div>
 
             <div className="grid gap-3">
