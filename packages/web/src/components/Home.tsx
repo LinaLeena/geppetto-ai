@@ -335,6 +335,13 @@ export default function Home() {
             </div>
 
             <div className="grid gap-3">
+              <div className="home-emblem-card" aria-hidden="true">
+                <img src="/assets/geppetto-emblem.jpg" alt="" />
+                <div>
+                  <span>Geppetto's mark</span>
+                  <small>The puppet, the star, and the workbench.</small>
+                </div>
+              </div>
               <MetricTile label="Drafts" value={stats?.total_drafts ?? '--'} tone="accent" />
               <MetricTile label="Templates" value={templatesData?.length ?? '--'} />
               <MetricTile label="Favorites" value={stats?.favorites ?? '--'} />

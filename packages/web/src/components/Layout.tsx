@@ -1,6 +1,6 @@
 import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, ChevronRight, Heart, Menu, Search, Sparkles, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Heart, Menu, Search, X } from 'lucide-react';
 import { PROJECT_SUPPORT_URL } from '@char-gen/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { helpTopics, resolvePageHelp } from '../lib/help';
@@ -383,9 +383,11 @@ export default function Layout({ children }: LayoutProps) {
               {/* Logo */}
               <div className="flex h-14 items-center justify-between border-b border-border/50 px-3.5">
                 <Link to="/" className="flex items-center gap-2" onClick={() => setSidebarOpen(false)}>
-                  <div className="rounded-md bg-gradient-to-br from-primary to-accent p-2 shadow-lg shadow-primary/20">
-                    <Sparkles className="h-4 w-4 text-white" />
-                  </div>
+                  <img
+                    src="/assets/geppetto-emblem.jpg"
+                    alt=""
+                    className="h-9 w-9 rounded-xl border border-primary/25 object-cover shadow-lg shadow-primary/20"
+                  />
                   <div className="flex flex-col">
                     <span
                       className="text-base font-semibold tracking-tight text-foreground"
@@ -526,6 +528,11 @@ export default function Layout({ children }: LayoutProps) {
                 >
                   <Menu className="h-5 w-5" />
                 </button>
+                <img
+                  src="/assets/geppetto-emblem.jpg"
+                  alt=""
+                  className="h-9 w-9 shrink-0 rounded-full border border-primary/25 object-cover shadow-md shadow-primary/15"
+                />
                 <span
                   className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground sm:text-base"
                   style={{ fontFamily: '"Fraunces", Georgia, serif' }}
