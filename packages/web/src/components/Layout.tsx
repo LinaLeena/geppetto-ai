@@ -349,7 +349,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <AssistantContextProvider>
       <GuidedTourProvider>
-        <div className="app-shell flex min-h-dvh bg-background text-foreground lg:h-dvh lg:items-stretch lg:overflow-hidden">
+        <div className="app-shell flex min-h-dvh text-foreground lg:h-dvh lg:items-stretch lg:overflow-hidden">
           {/* Keyboard-first: reach the page content without walking the nav. */}
           <a
             href="#main-content"
