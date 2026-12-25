@@ -35,7 +35,7 @@ export function PolliHiveBadge({ iconOnly = false }: { iconOnly?: boolean }) {
         <ellipse cx="15.4" cy="6.8" rx="3.1" ry="2" fill="#d9822b" opacity="0.38" transform="rotate(24 15.4 6.8)" />
       </svg>
       {iconOnly ? null : (
-        <span className="hidden xl:inline whitespace-nowrap">
+        <span className="hidden lg:inline whitespace-nowrap">
           powered by the community <b className="font-semibold">hive</b> at pollinations.ai
         </span>
       )}
