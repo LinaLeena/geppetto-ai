@@ -62,6 +62,27 @@ function resolveWorkspaceTitle(pathname: string, helpTitle?: string): string {
   return helpTitle.replace(/\s+help$/i, '');
 }
 
+/**
+ * Both headers (mobile bar and desktop banner) live in the DOM at once and are
+ * shown with CSS breakpoints. Since @pollinations/ui alpha.77 the
+ * <polli-connect> element enforces a single instance per page and shows a
+ * visible alert in the second one, so only the header that is actually visible
+ * may mount it. This hook mirrors the lg breakpoint the headers use.
+ */
+function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia?.(query).matches ?? false);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const sync = () => setMatches(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, [query]);
+
+  return matches;
+}
+
 interface NavItemProps {
   path: string;
   label: string;
@@ -183,6 +204,7 @@ export default function Layout({ children }: LayoutProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const desktopRuntime = isDesktopRuntime();
+  const desktopHeader = useMediaQuery('(min-width: 1024px)');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpMenuOpen, setHelpMenuOpen] = useState(false);
@@ -526,7 +548,7 @@ export default function Layout({ children }: LayoutProps) {
                   Geppetto AI
                 </span>
                 <div className="ml-auto flex shrink-0 items-center gap-2">
-                  <PolliConnect />
+                  {!desktopHeader && <PolliConnect />}
                   <PolliHiveBadge iconOnly />
                   <a
                     href={PROJECT_SUPPORT_URL}
@@ -584,7 +606,7 @@ export default function Layout({ children }: LayoutProps) {
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 pt-1">
-                    <PolliConnect />
+                    {desktopHeader && <PolliConnect />}
                     <PolliHiveBadge />
                     <a
                       href={PROJECT_SUPPORT_URL}
