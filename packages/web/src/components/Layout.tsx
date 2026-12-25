@@ -38,6 +38,7 @@ import QuickActionsPalette from './common/QuickActionsPalette';
 import Tooltip from './common/Tooltip';
 import WorkspaceModeSwitcher from './common/WorkspaceModeSwitcher';
 import { PolliConnect } from './common/PolliConnect';
+import { PolliHiveBadge } from './common/PolliHiveBadge';
 
 interface LayoutProps {
   children: ReactNode;
@@ -526,6 +527,7 @@ export default function Layout({ children }: LayoutProps) {
                 </span>
                 <div className="ml-auto flex shrink-0 items-center gap-2">
                   <PolliConnect />
+                  <PolliHiveBadge iconOnly />
                   <a
                     href={PROJECT_SUPPORT_URL}
                     target="_blank"
@@ -583,6 +585,7 @@ export default function Layout({ children }: LayoutProps) {
                   </div>
                   <div className="flex shrink-0 items-center gap-2 pt-1">
                     <PolliConnect />
+                    <PolliHiveBadge />
                     <a
                       href={PROJECT_SUPPORT_URL}
                       target="_blank"
