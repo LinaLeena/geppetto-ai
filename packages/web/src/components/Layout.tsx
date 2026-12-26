@@ -527,7 +527,7 @@ export default function Layout({ children }: LayoutProps) {
           <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-hidden outline-none">
             <div className="flex h-full min-h-0 flex-col">
               {/* Mobile header */}
-              <header className="app-frame-panel sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border/50 px-3 lg:hidden">
+              <header className="app-frame-panel sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border/50 px-3 lg:hidden">
                 <button
                   type="button"
                   aria-label="Open menu"
@@ -539,7 +539,7 @@ export default function Layout({ children }: LayoutProps) {
                 <img
                   src="/assets/geppetto-emblem.jpg"
                   alt=""
-                  className="h-9 w-9 shrink-0 rounded-full border border-primary/25 object-cover shadow-md shadow-primary/15"
+                  className="hidden h-9 w-9 shrink-0 rounded-full border border-primary/25 object-cover shadow-md shadow-primary/15 min-[400px]:block"
                 />
                 <span
                   className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground sm:text-base"

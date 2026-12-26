@@ -1,4 +1,4 @@
-import { createElement, useEffect, useRef } from 'react';
+import { createElement, useEffect, useRef, useState } from 'react';
 import { configManager } from '../../lib/config/manager';
 
 const POLLI_BASE_URL = 'https://gen.pollinations.ai/v1';
@@ -13,8 +13,24 @@ const APP_KEY = 'pk_44jK09eOgyBwJhtD';
  * gen.pollinations.ai, so generation is paid from the user's own balance
  * (with developer earnings to the Geppetto AI app key).
  */
+function useCompactConnectLabel(): boolean {
+  const query = '(max-width: 639px)';
+  const [compact, setCompact] = useState(() => window.matchMedia?.(query).matches ?? false);
+
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const sync = () => setCompact(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  return compact;
+}
+
 export function PolliConnect() {
   const containerRef = useRef<HTMLSpanElement | null>(null);
+  const compactLabel = useCompactConnectLabel();
 
   useEffect(() => {
     const el = containerRef.current?.querySelector('polli-connect') as any;
@@ -50,7 +66,7 @@ export function PolliConnect() {
       'app-key': APP_KEY,
       budget: '10',
       expiry: '7',
-      label: 'Connect Pollinations',
-    })
+      label: compactLabel ? 'Connect' : 'Connect Pollinations',
+    }),
   );
 }

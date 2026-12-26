@@ -103,7 +103,10 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-image:
       radial-gradient(circle at top, color-mix(in srgb, var(--app-highlight) 14%, transparent), transparent 36%),
-      linear-gradient(color-mix(in srgb, var(--app-bg) 18%, transparent), color-mix(in srgb, var(--app-bg) 18%, transparent)),
+      linear-gradient(
+        color-mix(in srgb, var(--app-bg) 18%, transparent),
+        color-mix(in srgb, var(--app-bg) 18%, transparent)
+      ),
       url('/assets/workbench-backdrop.jpg'),
       linear-gradient(
         180deg,
@@ -208,90 +211,53 @@ body.modal-open [data-global-assistant-root='true'] {
   }
 
   .header-polli-connect {
-    width: 2.25rem;
-    height: 2.25rem;
+    display: inline-flex;
+    max-width: 100%;
     align-items: center;
     justify-content: center;
   }
 
   .header-polli-connect polli-connect {
     display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
+    max-width: 100%;
   }
 
   .header-polli-connect polli-connect > div {
-    max-width: none !important;
-    gap: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-
-  .header-polli-connect polli-connect > div > div {
-    width: 2.25rem !important;
-    max-width: 2.25rem !important;
-    gap: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-  }
-
-  .header-polli-connect polli-connect a {
-    position: relative;
-    display: inline-flex !important;
-    width: 2.25rem !important;
-    height: 2.25rem !important;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--app-border) 78%, transparent);
-    background: hsl(var(--primary)) !important;
-    color: hsl(var(--primary-foreground)) !important;
-    box-shadow: 0 10px 22px -18px rgba(88, 48, 18, 0.45);
-  }
-
-  .header-polli-connect polli-connect a::before {
-    content: '';
-    position: absolute;
-    width: 1.05rem;
-    height: 1.05rem;
-    background: currentColor;
-    -webkit-mask: url('/assets/pollinations-mark.svg') center / contain no-repeat;
-    mask: url('/assets/pollinations-mark.svg') center / contain no-repeat;
-  }
-
-  .header-polli-connect polli-connect a img,
-  .header-polli-connect polli-connect a span {
-    width: 2.25rem !important;
-    height: 2.25rem !important;
-    opacity: 0 !important;
+    max-width: 100% !important;
   }
 
   .header-polli-connect polli-connect button:not([aria-label='App user menu']) {
     display: inline-flex !important;
-    width: 2.25rem !important;
-    min-width: 2.25rem !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     height: 2.25rem !important;
     min-height: 2.25rem !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0 !important;
-    padding: 0 !important;
-    border: 1px solid color-mix(in srgb, var(--app-border) 78%, transparent) !important;
+    gap: 0.45rem !important;
+    padding: 0 0.85rem !important;
+    border: 1px solid color-mix(in srgb, hsl(var(--primary)) 45%, transparent) !important;
     border-radius: 9999px !important;
     background: hsl(var(--primary)) !important;
     color: hsl(var(--primary-foreground)) !important;
-    font-size: 0 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
     box-shadow: 0 10px 22px -18px rgba(88, 48, 18, 0.45) !important;
   }
 
-  .header-polli-connect polli-connect button:not([aria-label='App user menu']) > span {
-    width: 1.05rem !important;
-    height: 1.05rem !important;
+  .header-polli-connect polli-connect button:not([aria-label='App user menu']) > span:not(.polli-nectar-fx) {
+    width: 1.1rem !important;
+    height: 1.1rem !important;
     margin: 0 !important;
+    flex-shrink: 0;
   }
 
   .header-polli-connect polli-connect button[aria-label='App user menu'] {
-    display: none !important;
+    display: flex !important;
+    max-width: 100%;
+    font-size: 0.8125rem !important;
   }
 
   .app-page {
@@ -717,7 +683,9 @@ body.modal-open [data-global-assistant-root='true'] {
     color: hsl(var(--primary-foreground));
     font-weight: 800;
     box-shadow: 0 14px 28px -20px color-mix(in srgb, hsl(var(--primary)) 70%, transparent);
-    transition: transform 160ms ease, background-color 160ms ease;
+    transition:
+      transform 160ms ease,
+      background-color 160ms ease;
   }
 
   .quick-start-controls button:hover:not(:disabled) {
@@ -975,5 +943,12 @@ body.modal-open [data-global-assistant-root='true'] {
     grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.8fr);
     align-items: start;
     padding: 1.45rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .header-polli-connect polli-connect button:not([aria-label='App user menu']) {
+    padding: 0 0.7rem !important;
+    font-size: 0.78rem !important;
   }
 }
